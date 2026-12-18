@@ -1,0 +1,75 @@
+# Variant names mirror the active fp32 ubench_v6_long profiling manifest.
+
+VARIANTS ?= \
+	fp32_v6_long_memory_01_f32_store4_long_1i1o \
+	fp32_v6_long_memory_02_f32_load_store4_long_2i1o \
+	fp32_v6_long_memory_04_f32_agu_stride_walk_1i1o \
+	fp32_v6_long_memory_06_f32_addr_update8_long_1i1o \
+	fp32_v6_long_memory_07_f32_agu_update8_traffic_long_1i1o \
+	fp32_v6_long_scalar_00_f32_add_long_2i1o \
+	fp32_v6_long_scalar_01_f32_sub_long_2i1o \
+	fp32_v6_long_scalar_02_f32_mul_long_2i1o \
+	fp32_v6_long_scalar_03_f32_add_sub_long_2i1o \
+	fp32_v6_long_scalar_04_f32_mul_long_2i1o \
+	fp32_v6_long_scalar_05_f32_cmp_select_long_2i1o \
+	fp32_v6_long_scalar_06_f32_scale_pow2_long_2i1o \
+	fp32_v6_long_vector_00_f32_add8_long_2i1o \
+	fp32_v6_long_vector_01_f32_sub8_long_2i1o \
+	fp32_v6_long_vector_02_f32_mul8_long_2i1o \
+	fp32_v6_long_vector_03_f32_mac8_gemmstyle_long_2i1o \
+	fp32_v6_long_vector_04_f32_msc8_gemmstyle_long_2i1o \
+	fp32_v6_long_vector_05_f32_cmp_select_long_2i1o \
+	fp32_v6_long_vector_06_f32_mac8_pure_long_2i1o \
+	fp32_v6_long_vector_07_f32_reduce_long_2i1o \
+	fp32_v6_long_vector_08_f32_abs_long_1i1o \
+	fp32_v6_long_vector_09_f32_shuffle_mix_long_2i1o
+
+FP32_V6_LONG_KERNEL_SRC := aie/vck190/fp32/kernel_ubench_fp32_ops_v6.cpp
+
+KERNEL_ID_fp32_v6_long_memory_01_f32_store4_long_1i1o := 1
+KERNEL_ID_fp32_v6_long_memory_02_f32_load_store4_long_2i1o := 2
+KERNEL_ID_fp32_v6_long_memory_04_f32_agu_stride_walk_1i1o := 4
+KERNEL_ID_fp32_v6_long_memory_06_f32_addr_update8_long_1i1o := 6
+KERNEL_ID_fp32_v6_long_memory_07_f32_agu_update8_traffic_long_1i1o := 7
+KERNEL_ID_fp32_v6_long_scalar_00_f32_add_long_2i1o := 10
+KERNEL_ID_fp32_v6_long_scalar_01_f32_sub_long_2i1o := 11
+KERNEL_ID_fp32_v6_long_scalar_02_f32_mul_long_2i1o := 12
+KERNEL_ID_fp32_v6_long_scalar_03_f32_add_sub_long_2i1o := 13
+KERNEL_ID_fp32_v6_long_scalar_04_f32_mul_long_2i1o := 14
+KERNEL_ID_fp32_v6_long_scalar_05_f32_cmp_select_long_2i1o := 15
+KERNEL_ID_fp32_v6_long_scalar_06_f32_scale_pow2_long_2i1o := 16
+KERNEL_ID_fp32_v6_long_vector_00_f32_add8_long_2i1o := 20
+KERNEL_ID_fp32_v6_long_vector_01_f32_sub8_long_2i1o := 21
+KERNEL_ID_fp32_v6_long_vector_02_f32_mul8_long_2i1o := 22
+KERNEL_ID_fp32_v6_long_vector_03_f32_mac8_gemmstyle_long_2i1o := 23
+KERNEL_ID_fp32_v6_long_vector_04_f32_msc8_gemmstyle_long_2i1o := 24
+KERNEL_ID_fp32_v6_long_vector_05_f32_cmp_select_long_2i1o := 25
+KERNEL_ID_fp32_v6_long_vector_06_f32_mac8_pure_long_2i1o := 26
+KERNEL_ID_fp32_v6_long_vector_07_f32_reduce_long_2i1o := 30
+KERNEL_ID_fp32_v6_long_vector_08_f32_abs_long_1i1o := 31
+KERNEL_ID_fp32_v6_long_vector_09_f32_shuffle_mix_long_2i1o := 32
+
+$(foreach v,$(VARIANTS),$(eval KERNEL_SRC_$(v) := $(FP32_V6_LONG_KERNEL_SRC)))
+
+XPREPROC_fp32_v6_long_memory_01_f32_store4_long_1i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=1
+XPREPROC_fp32_v6_long_memory_02_f32_load_store4_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=2
+XPREPROC_fp32_v6_long_memory_04_f32_agu_stride_walk_1i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=4
+XPREPROC_fp32_v6_long_memory_06_f32_addr_update8_long_1i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=6
+XPREPROC_fp32_v6_long_memory_07_f32_agu_update8_traffic_long_1i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=7
+XPREPROC_fp32_v6_long_scalar_00_f32_add_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=10
+XPREPROC_fp32_v6_long_scalar_01_f32_sub_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=11
+XPREPROC_fp32_v6_long_scalar_02_f32_mul_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=12
+XPREPROC_fp32_v6_long_scalar_03_f32_add_sub_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=13
+XPREPROC_fp32_v6_long_scalar_04_f32_mul_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=14
+XPREPROC_fp32_v6_long_scalar_05_f32_cmp_select_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=15
+XPREPROC_fp32_v6_long_scalar_06_f32_scale_pow2_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=16
+XPREPROC_fp32_v6_long_vector_00_f32_add8_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=20
+XPREPROC_fp32_v6_long_vector_01_f32_sub8_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=21
+XPREPROC_fp32_v6_long_vector_02_f32_mul8_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=22
+XPREPROC_fp32_v6_long_vector_03_f32_mac8_gemmstyle_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=23
+XPREPROC_fp32_v6_long_vector_04_f32_msc8_gemmstyle_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=24
+XPREPROC_fp32_v6_long_vector_05_f32_cmp_select_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=25
+XPREPROC_fp32_v6_long_vector_06_f32_mac8_pure_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=26
+XPREPROC_fp32_v6_long_vector_07_f32_reduce_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=30
+XPREPROC_fp32_v6_long_vector_08_f32_abs_long_1i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=31
+XPREPROC_fp32_v6_long_vector_09_f32_shuffle_mix_long_2i1o := -DUBENCH_V6_LONG_FP32_EXPERIMENT=32

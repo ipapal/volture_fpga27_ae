@@ -1,0 +1,5 @@
+tomli
+# Optional progress bars
+tqdm
+# Required for power sampling via pat.py
+python-periphery

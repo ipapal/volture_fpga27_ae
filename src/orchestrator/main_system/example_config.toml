@@ -1,0 +1,54 @@
+#xclbin = "a.xclbin"
+xclbin = "/home/petalinux/main_system/ubenchmarks_long/long_memory_00_i16_copy_1i1o/a.xclbin"
+
+[run]
+#host_batches = 1
+host_batches = 10
+pl_iters = 500
+seed = 1
+
+[ubenchmark]
+kernel_id = 1
+compute_repeat = 1000
+
+[output]
+# "verify" checks output on the device host run.
+# "capture" skips verification and writes raw input/reference/output data.
+#mode = "verify"
+mode = "capture"
+
+directory = "/home/petalinux/traces/example/ubench_output"
+
+save_reference = true
+save_inputs = true
+
+compression = "zstd"
+compression_level = 1
+
+#save_reference = false
+#save_inputs = false
+
+#async_capture = true
+async_capture = false
+
+ring_slots=1
+
+[aie_perf]
+enabled = false
+#enabled = true
+#output_mode = "detailed"
+output_mode = "average"
+csv = "aie_core_utilization.csv"
+interval_us = 0
+freq_mhz = 1250.0
+tiles = []
+
+# Examples:
+# tiles = [{ col = 0, row = 1 }, { col = 0, row = 2 }]
+# tiles = ["0,1", "0,2"]
+
+[aie_errors]
+#enabled = true
+enabled = false
+csv = "aie_runtime_errors.csv"
+interval_us = 1000

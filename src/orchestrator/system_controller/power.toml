@@ -1,0 +1,44 @@
+# Power-only experiment settings.
+# Run with make power_run CAMPAIGN=vck190_int16_power.toml
+# The host must accept [run].free_run=true and [output].mode="none".
+
+free_run = true
+output_mode = "none"
+
+# Use only the first input profile configured for each kernel. This selects a
+# valid representative profile even for memory and scalar-multiply kernels,
+# whose profile names differ from the common normal distribution.
+input_profile_policy = "first"
+
+duration_s = 30
+warmup_s = 5
+sampling_interval_s = 0.05
+stop_timeout_s = 15
+
+# Match the established power workflow: launch a remote command bounded to 40
+# seconds, warm up for 5 seconds, sample for 30 seconds, then wait 10 seconds
+# for timeout termination and XRT/device cleanup before the next job.
+remote_timeout_s = 40
+remote_timeout_kill_after_s = 5
+post_measurement_wait_s = 10
+
+# Snapshot the main-system kernel ring before and after each workload, then
+# retain only newly emitted AIE messages beside the corresponding power CSV.
+# This avoids continuous SSH logging activity during power sampling.
+capture_kernel_log = true
+kernel_log_command = "dmesg"
+kernel_log_patterns = ["aie"]
+
+# Power Advantage runs locally on the system controller using ./pat.py.
+pat_module = "pat"
+board = "VCK190"
+module = "SC"
+
+columns = [
+  "FMC_Power",
+  "Transceiver_Power",
+  "PL_Power",
+  "System_Power",
+  "FPD_Power",
+  "LPD_Power",
+]

@@ -1,0 +1,35 @@
+# Legacy V5 example. Requires the original V5 XCLBIN.
+name = "v5_memory_06_addr_update8_synthetic_1i1o__VCCINT_0.64V__f1250__k0__cr1__s1"
+xclbin = "/home/petalinux/main_system/ubenchmarks/v5_memory_06_addr_update8_synthetic_1i1o/a.xclbin"
+
+[run]
+host_batches = 10
+pl_iters = 500
+seed = 1
+
+[ubenchmark]
+kernel_id = 0
+compute_repeat = 1
+
+[output]
+mode = "capture"
+directory = "/home/petalinux/traces/20260703_163655/v5_memory_06_addr_update8_synthetic_1i1o/ubench_output/v5_memory_06_addr_update8_synthetic_1i1o__VCCINT_0.64V__f1250__k0__cr1__s1"
+save_reference = true
+save_inputs = true
+async_capture = false
+compression = "zstd"
+compression_level = 3
+ring_slots=1
+
+[aie_perf]
+enabled = false
+output_mode = "detailed"
+csv = "/home/petalinux/traces/20260703_163655/v5_memory_06_addr_update8_synthetic_1i1o/ubench_logs/v5_memory_06_addr_update8_synthetic_1i1o__VCCINT_0.64V__f1250__k0__cr1__s1_aie_core_utilization.csv"
+interval_us = 0
+freq_mhz = 1250.0
+tiles = []
+
+[aie_errors]
+enabled = true
+csv = "/home/petalinux/traces/20260703_163655/v5_memory_06_addr_update8_synthetic_1i1o/ubench_logs/v5_memory_06_addr_update8_synthetic_1i1o__VCCINT_0.64V__f1250__k0__cr1__s1_aie_runtime_errors.csv"
+interval_us = 1000

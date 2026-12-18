@@ -1,0 +1,153 @@
+# Input profiles used by the orchestrator when generating host TOML files.
+#
+# Policy:
+# - Scalar/vector ubenchmarks use normal, uniform, and skewed input data.
+# - Memory ubenchmarks use uniform, constant, and checkerboard input data.
+# - long_scalar_02_i32_mul_long_2i1o is the exception because repeated scalar
+#   multiply needs |b| <= 1 even at compute_repeat = 512.
+# - For the current campaign max compute_repeat = 512.
+# - For non-multiply scalar/vector kernels, use the same range for both inputs:
+#   a,b = [-63, 63]. This is safe for add/sub at compute_repeat = 512 because
+#   63 + 512*63 = 32319 <= 32767.
+#
+# To recompute common safe ranges:
+#   python3 analyze_input_overflow.py vek280_int16.toml --recommend-common
+
+default_profile = "normal_common_max512"
+
+[profiles.normal_common_max512]
+mode = "normal"
+mean_a = 0.0
+mean_b = 0.0
+stddev_a = 8.0
+stddev_b = 16.0
+min_a = -63
+max_a = 63
+min_b = -63
+max_b = 63
+bypass_safe_ranges = true
+
+[profiles.uniform_common_max512]
+mode = "uniform"
+min_a = -63
+max_a = 63
+min_b = -63
+max_b = 63
+bypass_safe_ranges = true
+
+[profiles.skewed_common_max512]
+mode = "skewed"
+skew_a = 1.5
+skew_b = 0.75
+min_a = -63
+max_a = 63
+min_b = -63
+max_b = 63
+bypass_safe_ranges = true
+
+[profiles.checkerboard_common_max512]
+mode = "checkerboard"
+value_a = 32767
+value_b = 32767
+min_a = -32767
+max_a = 32767
+min_b = -32767
+max_b = 32767
+bypass_safe_ranges = true
+
+[profiles.constant_max_i16]
+mode = "constant"
+value_a = 32767
+value_b = 32767
+bypass_safe_ranges = true
+
+[profiles.constant_all_ones]
+mode = "constant"
+value_a = -1
+value_b = -1
+bypass_safe_ranges = true
+
+[profiles.constant_zeroes]
+mode = "constant"
+value_a = 0
+value_b = 0
+bypass_safe_ranges = true
+
+[profiles.normal_scalar_mul_max512]
+mode = "normal"
+mean_a = 0.0
+mean_b = 0.0
+stddev_a = 8.0
+stddev_b = 0.5
+min_a = -32
+max_a = 32
+min_b = -1
+max_b = 1
+bypass_safe_ranges = true
+
+[profiles.uniform_scalar_mul_max512]
+mode = "uniform"
+min_a = -32
+max_a = 32
+min_b = -1
+max_b = 1
+bypass_safe_ranges = true
+
+[profiles.skewed_scalar_mul_max512]
+mode = "skewed"
+skew_a = 1.5
+skew_b = 0.75
+min_a = -32
+max_a = 32
+min_b = -1
+max_b = 1
+bypass_safe_ranges = true
+
+# [kernels]
+# aie_ml_long_memory_01_i16_store4_long_1i1o = ["uniform_common_max512", "constant_zeroes", "constant_all_ones", "constant_max_i16", "checkerboard_common_max512"]
+# aie_ml_long_memory_02_i16_load_store4_long_1i1o = ["uniform_common_max512", "constant_zeroes", "constant_all_ones", "constant_max_i16", "checkerboard_common_max512"]
+# aie_ml_long_memory_04_i16_agu_stride_walk_1i1o = ["uniform_common_max512", "constant_zeroes", "constant_all_ones", "constant_max_i16", "checkerboard_common_max512"]
+# aie_ml_long_memory_06_i16_addr_update8_long_1i1o = ["uniform_common_max512", "constant_zeroes", "constant_all_ones", "constant_max_i16", "checkerboard_common_max512"]
+# aie_ml_long_memory_07_i16_agu_update8_traffic_long_1i1o = ["uniform_common_max512", "constant_zeroes", "constant_all_ones", "constant_max_i16", "checkerboard_common_max512"]
+# aie_ml_long_scalar_00_i32_add_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_scalar_01_i32_sub_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_scalar_02_i32_mul_long_2i1o = ["normal_scalar_mul_max512", "uniform_scalar_mul_max512", "skewed_scalar_mul_max512"]
+# aie_ml_long_scalar_03_u32_xor_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_scalar_04_u32_shift_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_scalar_05_i32_cmp_select_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_scalar_06_u32_shift_logical_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_00_i16_add32_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_01_i16_sub32_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_02_i16_mul16_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_03_i16_mac16_gemmstyle_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_04_i16_msc16_gemmstyle_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_05_i16_cmp_select_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_06_i16_mac16_pure_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_07_i16_reduce_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_08_i16_abs_long_1i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+# aie_ml_long_vector_09_i16_shuffle_mix_long_2i1o = ["normal_common_max512", "uniform_common_max512", "skewed_common_max512"]
+
+
+[kernels]
+aie_ml_long_memory_01_i16_store4_long_1i1o = ["uniform_common_max512", "constant_max_i16", "checkerboard_common_max512"]
+aie_ml_long_memory_02_i16_load_store4_long_1i1o = ["uniform_common_max512", "constant_max_i16", "checkerboard_common_max512"]
+aie_ml_long_memory_04_i16_agu_stride_walk_1i1o = ["uniform_common_max512", "constant_max_i16", "checkerboard_common_max512"]
+aie_ml_long_memory_06_i16_addr_update8_long_1i1o = ["uniform_common_max512", "constant_max_i16", "checkerboard_common_max512"]
+aie_ml_long_memory_07_i16_agu_update8_traffic_long_1i1o = ["uniform_common_max512", "constant_max_i16", "checkerboard_common_max512"]
+aie_ml_long_scalar_00_i32_add_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_scalar_01_i32_sub_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_scalar_02_i32_mul_long_2i1o = ["normal_scalar_mul_max512", "uniform_scalar_mul_max512"]
+aie_ml_long_scalar_03_u32_xor_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_scalar_04_u32_shift_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_scalar_05_i32_cmp_select_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_scalar_06_u32_shift_logical_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_00_i16_add32_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_01_i16_sub32_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_02_i16_mul16_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_03_i16_mac16_gemmstyle_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_04_i16_msc16_gemmstyle_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_05_i16_cmp_select_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_06_i16_mac16_pure_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_07_i16_reduce_long_2i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_08_i16_abs_long_1i1o = ["normal_common_max512", "uniform_common_max512"]
+aie_ml_long_vector_09_i16_shuffle_mix_long_2i1o = ["normal_common_max512", "uniform_common_max512"]

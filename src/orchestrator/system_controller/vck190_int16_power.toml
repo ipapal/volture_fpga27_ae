@@ -1,0 +1,130 @@
+[vars]
+# MAIN stores captured traces. The SC stores campaign logs beside this TOML.
+results_root = "/home/petalinux/traces/{datetime}/{kernel}"
+campaign_runs = "{campaign_dir}/campaign_runs/{datetime}/{kernel}"
+main_system_dir = "/home/petalinux/main_system"
+ubenchmarks_dir = "{main_system_dir}/ubenchmarks_v6_long_int16"
+
+[paths]
+state_csv = "state/vck190_int16_power.csv"
+power_state_csv = "state/vck190_int16_power_sampling.csv"
+work_dir = "{campaign_runs}"
+
+[timing]
+control_timeout_s = 90
+settle_s = 0.5
+host_timeout_s = 180
+host_grace_s = 10
+local_timeout_margin_s = 30
+reset_timeout_s = 90
+reset_grace_s = 5
+reset_local_margin_s = 90
+between_measurements_delay_s = 1.0
+recovery_timeout_s = 300
+recovery_sleep_s = 1.0
+
+[system_controller]
+sc_app = "sc_app"
+
+[power]
+config = "power.toml"
+
+[system_controller.reference_voltage]
+enabled = true
+name = "reference"
+rails = { VCCINT = 0.8 }
+position = "first"
+
+[system_controller.voltage_sweep]
+VCCINT = {start = 0.78, stop = 0.66, step = -0.02}
+
+[versal]
+board = "vck190"
+# Set the MAIN address, login and path to the SSH key on the SC.
+host = "MAIN_IP"
+user = "root"
+ssh_key = "/home/petalinux/.ssh/id_ed25519"
+remote_work_dir = "{main_system_dir}"
+remote_config_dir = "{main_system_dir}/generated_toml/{datetime}"
+generated_config_dir = "{campaign_runs}/generated_toml"
+host_exe = "./host_int16_power.exe"
+host_invocation = "config"
+xclbin = "{ubenchmarks_dir}/{kernel}/a.xclbin"
+host_non_timeout_exit_is_soft_error = true
+host_hard_failure_exit_codes = [124, 139, 255]
+
+[host_config]
+host_batches = 10
+pl_iters = 500
+seed = 1
+output_mode = "capture"
+output_root = "{results_root}/ubench_output"
+save_reference = true
+save_inputs = true
+async_capture = true
+ring_slots = 2
+compression = "zstd"
+compression_level = 1
+remote_log_root = "{results_root}/ubench_logs"
+aie_perf_enabled = false
+aie_perf_output_mode = "detailed"
+aie_perf_interval_us = 0
+aie_perf_tiles = []
+aie_errors_enabled = true
+aie_errors_interval_us = 100
+aie_errors_root = "output"
+aie_errors_final_csv = "aie_async_error_final.csv"
+aie_errors_busy_poll = false
+aie_errors_print_immediate = true
+aie_errors_fail_on_error = true
+aie_errors_dump_final = true
+
+[input_data]
+enabled = true
+config = "inputs_vck190_int16.toml"
+default_profile = "normal"
+
+[inter_experiment_reset]
+enabled = true
+remote_work_dir = "{main_system_dir}/dummy_prj"
+executable = "./hostexe_I_J_K_If_Jf_Kf"
+xclbin = "vck190_aie_base_graph_hw_I_J_K_If_Jf_Kf.xclbin"
+args = [0, 0, 1]
+
+[sweep]
+# Each kernel corresponds to a directory under ubenchmarks_dir.
+kernels = [
+  "long_memory_01_i16_store4_long_1i1o",
+  "long_memory_02_i16_load_store4_long_1i1o",
+  "long_memory_04_i16_agu_stride_walk_1i1o",
+  "long_memory_06_i16_addr_update8_long_1i1o",
+  "long_memory_07_i16_agu_update8_traffic_long_1i1o",
+  "long_scalar_00_i32_add_long_2i1o",
+  "long_scalar_01_i32_sub_long_2i1o",
+  "long_scalar_02_i32_mul_long_2i1o",
+  "long_scalar_03_u32_xor_long_2i1o",
+  "long_scalar_04_u32_shift_long_2i1o",
+  "long_scalar_05_i32_cmp_select_long_2i1o",
+  "long_scalar_06_u32_shift_logical_long_2i1o",
+  "long_vector_00_i16_add32_long_2i1o",
+  "long_vector_01_i16_sub32_long_2i1o",
+  "long_vector_02_i16_mul16_long_2i1o",
+  "long_vector_03_i16_mac16_gemmstyle_long_2i1o",
+  "long_vector_04_i16_msc16_gemmstyle_long_2i1o",
+  "long_vector_05_i16_cmp_select_long_2i1o",
+  "long_vector_06_i16_mac16_pure_long_2i1o",
+  "long_vector_07_i16_reduce_long_2i1o",
+  "long_vector_08_i16_abs_long_1i1o",
+  "long_vector_09_i16_shuffle_mix_long_2i1o",
+]
+frequencies_mhz = [1250.0]
+kernel_ids = [0]
+compute_repeats = [16, 128, 512]
+seeds = [1]
+
+[safety]
+stop_after_crash = true
+pause_after_crash = true
+stop_group_fields = ["kernel", "input_profile", "frequency_mhz", "kernel_id", "compute_repeat", "seed"]
+recovery_rails = { VCCINT = 0.8 }
+recovery_run_inter_experiment_reset = true

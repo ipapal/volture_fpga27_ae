@@ -1,0 +1,137 @@
+# Input profiles used by the orchestrator when generating host TOML files for
+# the fp32 v6_long ubenchmarks.
+#
+# Policy:
+# - Scalar/vector ubenchmarks all use the same six input profiles:
+#     normal/uniform/skewed over a low range, and normal/uniform/skewed over a
+#     larger range.
+# - Memory ubenchmarks use uniform low/large ranges plus constant/checkerboard
+#   patterns.
+# - The large scalar/vector profiles intentionally apply to every SU/VU kernel
+#   for campaign consistency.  At compute_repeat = 512, multiply, scale, MAC,
+#   and reduce kernels can produce very large values or inf; this is accepted
+#   here as a stress input set rather than hidden by per-kernel host ranges.
+# - Memory constant profiles use fp32 exponent/mantissa stress values:
+#     low exponent, low mantissa   = 1.1754943508222875e-38
+#     low exponent, high mantissa  = 2.3509885615147286e-38
+#     high exponent, high mantissa = 3.4028234663852886e38
+# - For the current campaign max compute_repeat = 512.
+
+default_profile = "normal_fp32_low_max512"
+
+[profiles.normal_fp32_low_max512]
+mode = "normal"
+mean_a = 0.0
+mean_b = 0.0
+stddev_a = 21.0
+stddev_b = 21.0
+min_a = -63.0
+max_a = 63.0
+min_b = -63.0
+max_b = 63.0
+bypass_safe_ranges = true
+
+[profiles.uniform_fp32_low_max512]
+mode = "uniform"
+min_a = -63.0
+max_a = 63.0
+min_b = -63.0
+max_b = 63.0
+bypass_safe_ranges = true
+
+[profiles.skewed_fp32_low_max512]
+mode = "skewed"
+skew_a = 1.5
+skew_b = 0.75
+min_a = -63.0
+max_a = 63.0
+min_b = -63.0
+max_b = 63.0
+bypass_safe_ranges = true
+
+[profiles.normal_fp32_large_max512]
+mode = "normal"
+mean_a = 0.0
+mean_b = 0.0
+stddev_a = 1365.3333333333333
+stddev_b = 1365.3333333333333
+min_a = -4096.0
+max_a = 4096.0
+min_b = -4096.0
+max_b = 4096.0
+bypass_safe_ranges = true
+
+[profiles.uniform_fp32_large_max512]
+mode = "uniform"
+min_a = -4096.0
+max_a = 4096.0
+min_b = -4096.0
+max_b = 4096.0
+bypass_safe_ranges = true
+
+[profiles.skewed_fp32_large_max512]
+mode = "skewed"
+skew_a = 1.5
+skew_b = 0.75
+min_a = -4096.0
+max_a = 4096.0
+min_b = -4096.0
+max_b = 4096.0
+bypass_safe_ranges = true
+
+# Checkerboard alternates between the explicit min/max endpoints.  The host
+# implementation produces +/-value and then clamps to min/max, so keep value
+# equal to the positive endpoint.
+[profiles.checkerboard_fp32_minmax_true]
+mode = "checkerboard"
+value_a = 3.4028234663852886e38
+value_b = 3.4028234663852886e38
+min_a = -3.4028234663852886e38
+max_a = 3.4028234663852886e38
+min_b = -3.4028234663852886e38
+max_b = 3.4028234663852886e38
+bypass_safe_ranges = true
+
+[profiles.constant_fp32_lowexp_lowmant]
+mode = "constant"
+value_a = 1.1754943508222875e-38
+value_b = 1.1754943508222875e-38
+bypass_safe_ranges = true
+
+[profiles.constant_fp32_lowexp_highmant]
+mode = "constant"
+value_a = 2.3509885615147286e-38
+value_b = 2.3509885615147286e-38
+bypass_safe_ranges = true
+
+[profiles.constant_fp32_highexp_highmant]
+mode = "constant"
+value_a = 3.4028234663852886e38
+value_b = 3.4028234663852886e38
+bypass_safe_ranges = true
+
+[kernels]
+fp32_v6_long_memory_01_f32_store4_long_1i1o = ["uniform_fp32_low_max512", "uniform_fp32_large_max512", "constant_fp32_lowexp_lowmant", "constant_fp32_lowexp_highmant", "constant_fp32_highexp_highmant", "checkerboard_fp32_minmax_true"]
+fp32_v6_long_memory_02_f32_load_store4_long_2i1o = ["uniform_fp32_low_max512", "uniform_fp32_large_max512", "constant_fp32_lowexp_lowmant", "constant_fp32_lowexp_highmant", "constant_fp32_highexp_highmant", "checkerboard_fp32_minmax_true"]
+fp32_v6_long_memory_04_f32_agu_stride_walk_1i1o = ["uniform_fp32_low_max512", "uniform_fp32_large_max512", "constant_fp32_lowexp_lowmant", "constant_fp32_lowexp_highmant", "constant_fp32_highexp_highmant", "checkerboard_fp32_minmax_true"]
+fp32_v6_long_memory_06_f32_addr_update8_long_1i1o = ["uniform_fp32_low_max512", "uniform_fp32_large_max512", "constant_fp32_lowexp_lowmant", "constant_fp32_lowexp_highmant", "constant_fp32_highexp_highmant", "checkerboard_fp32_minmax_true"]
+fp32_v6_long_memory_07_f32_agu_update8_traffic_long_1i1o = ["uniform_fp32_low_max512", "uniform_fp32_large_max512", "constant_fp32_lowexp_lowmant", "constant_fp32_lowexp_highmant", "constant_fp32_highexp_highmant", "checkerboard_fp32_minmax_true"]
+
+fp32_v6_long_scalar_00_f32_add_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_scalar_01_f32_sub_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_scalar_02_f32_mul_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_scalar_03_f32_add_sub_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_scalar_04_f32_mul_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_scalar_05_f32_cmp_select_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_scalar_06_f32_scale_pow2_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+
+fp32_v6_long_vector_00_f32_add8_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_vector_01_f32_sub8_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_vector_02_f32_mul8_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_vector_03_f32_mac8_gemmstyle_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_vector_04_f32_msc8_gemmstyle_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_vector_05_f32_cmp_select_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_vector_06_f32_mac8_pure_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_vector_07_f32_reduce_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_vector_08_f32_abs_long_1i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]
+fp32_v6_long_vector_09_f32_shuffle_mix_long_2i1o = ["normal_fp32_low_max512", "uniform_fp32_low_max512", "skewed_fp32_low_max512", "normal_fp32_large_max512", "uniform_fp32_large_max512", "skewed_fp32_large_max512"]

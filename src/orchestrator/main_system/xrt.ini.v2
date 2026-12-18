@@ -1,0 +1,16 @@
+[Runtime]
+force_program_xclbin = true
+
+[Debug]
+device_counters = true
+device_trace = coarse
+xrt_trace = true
+native_xrt_trace = true
+trace_buffer_size = 700M
+
+trace_buffer_size = 1.5G
+stall_trace=all
+
+[AIE_profile_settings]
+interval_us = 50
+graph_based_aie_metrics = all:all:heat_map

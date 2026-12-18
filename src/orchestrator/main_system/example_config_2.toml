@@ -1,0 +1,68 @@
+xclbin = "a.xclbin"
+
+[run]
+host_batches = 8
+pl_iters = 1
+seed = 1
+
+[ubenchmark]
+kernel_id = 6
+compute_repeat = 32
+
+[input]
+# Realistic deterministic input: same seed and same ranges produce the same data.
+mode = "normal"
+mean_a = 0.0
+mean_b = 0.0
+stddev_a = 8.0
+stddev_b = 2.0
+min_a = -32
+max_a = 32
+min_b = -8
+max_b = 8
+
+# Enable only when the benchmark itself is known to tolerate the requested range.
+bypass_safe_ranges = false
+
+[output]
+# Capture mode writes raw input/reference/output files into this directory.
+# Relative AIE perf/error CSV names below are also written into this directory.
+mode = "capture"
+directory = "ubench_output/capture_with_aie_logs"
+save_reference = true
+save_inputs = true
+async_capture = true
+ring_slots = 0
+compression = "none"
+compression_level = 1
+
+[aie_perf]
+# Requires building the host with ENABLE_AIE_UTIL=1.
+# Not supported with output.async_capture=true in the current host validation;
+# set async_capture=false above if enabling this section.
+enabled = false
+output_mode = "detailed"
+csv = "aie_core_utilization.csv"
+interval_us = 0
+freq_mhz = 1250.0
+tiles = []
+
+# Example tile selection:
+# tiles = [{ col = 0, row = 1 }, { col = 0, row = 2 }]
+# tiles = ["0,1", "0,2"]
+
+[aie_errors]
+enabled = true
+
+# Because these are relative paths and output.mode="capture", they are saved as:
+#   ubench_output/capture_with_aie_logs/aie_runtime_errors.csv
+#   ubench_output/capture_with_aie_logs/aie_async_error_final.csv
+csv = "aie_runtime_errors.csv"
+final_csv = "aie_async_error_final.csv"
+
+# Normal: 1000 us. Debug: 100 us. Aggressive short runs: 10 us or busy_poll=true.
+interval_us = 100
+busy_poll = false
+print_immediate = true
+fail_on_error = true
+dump_final = true

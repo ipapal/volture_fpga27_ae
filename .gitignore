@@ -1,0 +1,38 @@
+# Measurement archives, extracted data and local packaging
+/traces/archives/
+/traces/raw/
+/traces/processed/
+/traces/.unpack-*/
+*.tar.zst
+*.zst.part
+*.zip.part
+
+# Prebuilt binaries and SD card images are distributed through Zenodo.
+/prebuilt/
+*.img
+*.xclbin
+*.xsa
+*.xo
+*.exe
+/src/orchestrator/main_system/dummy_prj*/
+/src/orchestrator/main_system/generated_toml/
+/src/orchestrator/main_system/ubench_output/
+/src/orchestrator/main_system/ubench_logs/
+
+# Local manuscript files, Python environments and tool caches
+/*.zip
+/fpga_volture.pdf
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.Xil/
+*.jou
+*.log
+.env
+.ssh/
+id_ed25519
+id_rsa
+.agents
+.aws
+.codex

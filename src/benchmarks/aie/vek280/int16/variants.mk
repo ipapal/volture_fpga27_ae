@@ -1,0 +1,91 @@
+# VEK280/AIE-ML int16 long variants.
+#
+# Names mirror the active ubench_v6_long manifest. IDs are kept stable with the
+# VCK190 baseline to minimize host and profiling-script changes.
+
+VARIANTS ?= \
+	aie_ml_long_memory_01_i16_store4_long_1i1o \
+	aie_ml_long_memory_02_i16_load_store4_long_1i1o \
+	aie_ml_long_memory_04_i16_agu_stride_walk_1i1o \
+	aie_ml_long_memory_06_i16_addr_update8_long_1i1o \
+	aie_ml_long_memory_07_i16_agu_update8_traffic_long_1i1o \
+	aie_ml_long_scalar_00_i32_add_long_2i1o \
+	aie_ml_long_scalar_01_i32_sub_long_2i1o \
+	aie_ml_long_scalar_02_i32_mul_long_2i1o \
+	aie_ml_long_scalar_03_u32_xor_long_2i1o \
+	aie_ml_long_scalar_04_u32_shift_long_2i1o \
+	aie_ml_long_scalar_05_i32_cmp_select_long_2i1o \
+	aie_ml_long_scalar_06_u32_shift_logical_long_2i1o \
+	aie_ml_long_vector_00_i16_add32_long_2i1o \
+	aie_ml_long_vector_01_i16_sub32_long_2i1o \
+	aie_ml_long_vector_02_i16_mul16_long_2i1o \
+	aie_ml_long_vector_03_i16_mac16_gemmstyle_long_2i1o \
+	aie_ml_long_vector_04_i16_msc16_gemmstyle_long_2i1o \
+	aie_ml_long_vector_05_i16_cmp_select_long_2i1o \
+	aie_ml_long_vector_06_i16_mac16_pure_long_2i1o \
+	aie_ml_long_vector_07_i16_reduce_long_2i1o \
+	aie_ml_long_vector_08_i16_abs_long_1i1o \
+	aie_ml_long_vector_09_i16_shuffle_mix_long_2i1o \
+	aie_ml_long_mixed_00_i16_ld_mac_scalar_agu_long_2i1o \
+	aie_ml_long_mixed_02_i16_ld_msc_scalar_agu_long_2i1o \
+	aie_ml_long_mixed_03_i16_mac_scalar_agu_long_2i1o \
+	aie_ml_long_mixed_04_i16_ld_mac_msc_scalar_agu_long_2i1o \
+	aie_ml_long_mixed_05_i16_fullslot_stress_long_2i1o
+
+KERNEL_ID_aie_ml_long_memory_01_i16_store4_long_1i1o := 1
+KERNEL_ID_aie_ml_long_memory_02_i16_load_store4_long_1i1o := 2
+KERNEL_ID_aie_ml_long_memory_04_i16_agu_stride_walk_1i1o := 4
+KERNEL_ID_aie_ml_long_memory_06_i16_addr_update8_long_1i1o := 6
+KERNEL_ID_aie_ml_long_memory_07_i16_agu_update8_traffic_long_1i1o := 7
+KERNEL_ID_aie_ml_long_scalar_00_i32_add_long_2i1o := 10
+KERNEL_ID_aie_ml_long_scalar_01_i32_sub_long_2i1o := 11
+KERNEL_ID_aie_ml_long_scalar_02_i32_mul_long_2i1o := 12
+KERNEL_ID_aie_ml_long_scalar_03_u32_xor_long_2i1o := 13
+KERNEL_ID_aie_ml_long_scalar_04_u32_shift_long_2i1o := 14
+KERNEL_ID_aie_ml_long_scalar_05_i32_cmp_select_long_2i1o := 15
+KERNEL_ID_aie_ml_long_scalar_06_u32_shift_logical_long_2i1o := 16
+KERNEL_ID_aie_ml_long_vector_00_i16_add32_long_2i1o := 20
+KERNEL_ID_aie_ml_long_vector_01_i16_sub32_long_2i1o := 21
+KERNEL_ID_aie_ml_long_vector_02_i16_mul16_long_2i1o := 22
+KERNEL_ID_aie_ml_long_vector_03_i16_mac16_gemmstyle_long_2i1o := 23
+KERNEL_ID_aie_ml_long_vector_04_i16_msc16_gemmstyle_long_2i1o := 24
+KERNEL_ID_aie_ml_long_vector_05_i16_cmp_select_long_2i1o := 25
+KERNEL_ID_aie_ml_long_vector_06_i16_mac16_pure_long_2i1o := 26
+KERNEL_ID_aie_ml_long_vector_07_i16_reduce_long_2i1o := 30
+KERNEL_ID_aie_ml_long_vector_08_i16_abs_long_1i1o := 31
+KERNEL_ID_aie_ml_long_vector_09_i16_shuffle_mix_long_2i1o := 32
+KERNEL_ID_aie_ml_long_mixed_00_i16_ld_mac_scalar_agu_long_2i1o := 40
+KERNEL_ID_aie_ml_long_mixed_02_i16_ld_msc_scalar_agu_long_2i1o := 42
+KERNEL_ID_aie_ml_long_mixed_03_i16_mac_scalar_agu_long_2i1o := 43
+KERNEL_ID_aie_ml_long_mixed_04_i16_ld_mac_msc_scalar_agu_long_2i1o := 44
+KERNEL_ID_aie_ml_long_mixed_05_i16_fullslot_stress_long_2i1o := 45
+
+$(foreach variant,$(VARIANTS),$(eval KERNEL_SRC_$(variant) := aie/vek280/int16/kernel_ubench_selected.cpp))
+
+XPREPROC_aie_ml_long_memory_01_i16_store4_long_1i1o := -DUBENCH_SELECTED_KERNEL_ID=1
+XPREPROC_aie_ml_long_memory_02_i16_load_store4_long_1i1o := -DUBENCH_SELECTED_KERNEL_ID=2
+XPREPROC_aie_ml_long_memory_04_i16_agu_stride_walk_1i1o := -DUBENCH_SELECTED_KERNEL_ID=4
+XPREPROC_aie_ml_long_memory_06_i16_addr_update8_long_1i1o := -DUBENCH_SELECTED_KERNEL_ID=6
+XPREPROC_aie_ml_long_memory_07_i16_agu_update8_traffic_long_1i1o := -DUBENCH_SELECTED_KERNEL_ID=7
+XPREPROC_aie_ml_long_scalar_00_i32_add_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=10
+XPREPROC_aie_ml_long_scalar_01_i32_sub_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=11
+XPREPROC_aie_ml_long_scalar_02_i32_mul_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=12
+XPREPROC_aie_ml_long_scalar_03_u32_xor_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=13
+XPREPROC_aie_ml_long_scalar_04_u32_shift_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=14
+XPREPROC_aie_ml_long_scalar_05_i32_cmp_select_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=15
+XPREPROC_aie_ml_long_scalar_06_u32_shift_logical_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=16
+XPREPROC_aie_ml_long_vector_00_i16_add32_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=20
+XPREPROC_aie_ml_long_vector_01_i16_sub32_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=21
+XPREPROC_aie_ml_long_vector_02_i16_mul16_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=22
+XPREPROC_aie_ml_long_vector_03_i16_mac16_gemmstyle_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=23
+XPREPROC_aie_ml_long_vector_04_i16_msc16_gemmstyle_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=24
+XPREPROC_aie_ml_long_vector_05_i16_cmp_select_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=25
+XPREPROC_aie_ml_long_vector_06_i16_mac16_pure_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=26
+XPREPROC_aie_ml_long_vector_07_i16_reduce_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=30
+XPREPROC_aie_ml_long_vector_08_i16_abs_long_1i1o := -DUBENCH_SELECTED_KERNEL_ID=31
+XPREPROC_aie_ml_long_vector_09_i16_shuffle_mix_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=32
+XPREPROC_aie_ml_long_mixed_00_i16_ld_mac_scalar_agu_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=40
+XPREPROC_aie_ml_long_mixed_02_i16_ld_msc_scalar_agu_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=42
+XPREPROC_aie_ml_long_mixed_03_i16_mac_scalar_agu_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=43
+XPREPROC_aie_ml_long_mixed_04_i16_ld_mac_msc_scalar_agu_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=44
+XPREPROC_aie_ml_long_mixed_05_i16_fullslot_stress_long_2i1o := -DUBENCH_SELECTED_KERNEL_ID=45

@@ -1,0 +1,2 @@
+# No Python packages are needed on MAIN. The hosts are native executables.
+# See ../README.md for the required board runtime and libraries.
